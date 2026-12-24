@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { EMPTY_CREDENTIAL_LIVE_STATE } from "@t3tools/client-runtime/state/runtime";
+import { EMPTY_CREDENTIAL_LIVE_STATE } from "@t3tools/client-runtime/credentials/liveState";
 import type { EnvironmentId } from "@t3tools/contracts";
 import { useEnvironmentQuery } from "../state/query";
 import {

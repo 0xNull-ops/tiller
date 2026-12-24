@@ -1,13 +1,3 @@
-// fork(credentials): shared live state is reusable by web and mobile without another package entry point.
-export {
-  createCredentialLiveAtoms,
-  credentialRequestsForThread,
-  EMPTY_CREDENTIAL_LIVE_STATE,
-  credentialActivityLabel,
-  credentialCallerLabel,
-  stepCredentialActivity,
-  type StepCredentialActivity,
-} from "../credentials/credentialLiveState.ts";
 import type { QueryPersistence } from "./queryPersistence.ts";
 import { createCommandPermissions } from "./commandPermissions.ts";
 import { followStreamInEnvironment } from "./environmentStreams.ts";

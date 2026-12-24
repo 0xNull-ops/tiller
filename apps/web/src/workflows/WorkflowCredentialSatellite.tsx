@@ -22,7 +22,7 @@ import { credentialTemplate } from "@t3tools/shared/credentialTemplates";
 import {
   credentialCallerLabel,
   type StepCredentialActivity,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client-runtime/credentials/liveState";
 import { cn } from "~/lib/utils";
 import {
   WorkflowAttachmentKindLabel,

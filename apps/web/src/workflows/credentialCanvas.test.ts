@@ -5,7 +5,7 @@ import { workflowAnnotationLayoutSizes, workflowCardSizes } from "./workflowOutp
 import { layoutRunGraph, RUN_GRAPH_NODE } from "./runGraphLayout";
 import { workflowRunFixture } from "./workflowTestFixture";
 import { credentialRequestFixture } from "../credentials/credentialActivityFixture";
-import { EMPTY_CREDENTIAL_LIVE_STATE } from "@t3tools/client-runtime/state/runtime";
+import { EMPTY_CREDENTIAL_LIVE_STATE } from "@t3tools/client-runtime/credentials/liveState";
 
 it("persists credential satellite positions by step and credential and reserves their lane", () => {
   const graph = buildWorkflowRunGraph(

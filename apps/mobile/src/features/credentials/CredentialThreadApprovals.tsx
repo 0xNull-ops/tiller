@@ -4,7 +4,7 @@ import {
   type ProjectId,
   type ThreadId,
 } from "@t3tools/contracts";
-import { credentialRequestsForThread } from "@t3tools/client-runtime/state/runtime";
+import { credentialRequestsForThread } from "@t3tools/client-runtime/credentials/liveState";
 import { ScrollView } from "react-native";
 import { useEnvironmentScope } from "../../state/session";
 import { useEnvironmentQuery } from "../../state/query";

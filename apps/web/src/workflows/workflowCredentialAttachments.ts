@@ -17,7 +17,7 @@ import {
 import {
   credentialActivityLabel,
   type StepCredentialActivity,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client-runtime/credentials/liveState";
 import { matchCredentialBrand } from "@t3tools/shared/credentialBrand";
 import { CREDENTIAL_TEMPLATES, credentialTemplate } from "@t3tools/shared/credentialTemplates";
 

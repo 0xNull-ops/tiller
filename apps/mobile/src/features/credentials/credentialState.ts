@@ -9,9 +9,9 @@ import {
 import { RpcPermissionGuard, requestGuarded } from "@t3tools/client-runtime/rpc";
 import {
   createEnvironmentRpcCommand,
-  createCredentialLiveAtoms,
   createEnvironmentQueryAtomFamily,
 } from "@t3tools/client-runtime/state/runtime";
+import { createCredentialLiveAtoms } from "@t3tools/client-runtime/credentials/liveState";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "../../connection/runtime";

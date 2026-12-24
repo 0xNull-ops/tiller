@@ -2,7 +2,7 @@ import { workflowRunsLive } from "../workflows/workflowState";
 import type { EnvironmentId, CredentialLiveState } from "@t3tools/contracts";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { credentialCallerLabel } from "@t3tools/client-runtime/state/runtime";
+import { credentialCallerLabel } from "@t3tools/client-runtime/credentials/liveState";
 import { useEnvironments } from "../state/environments";
 import { useEnvironmentQuery } from "../state/query";
 import { toastManager } from "../components/ui/toast";

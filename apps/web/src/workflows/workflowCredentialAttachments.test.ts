@@ -5,7 +5,7 @@ import type {
   WorkflowReadinessEntry,
   WorkflowStep,
 } from "@t3tools/contracts";
-import type { StepCredentialActivity } from "@t3tools/client-runtime/state/runtime";
+import type { StepCredentialActivity } from "@t3tools/client-runtime/credentials/liveState";
 import {
   bindCredentialAttachment,
   credentialAttachment,
