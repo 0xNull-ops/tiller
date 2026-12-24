@@ -25,11 +25,8 @@ export const EMPTY_CREDENTIAL_LIVE_STATE: CredentialLiveState = {
 };
 
 /**
- * A live approval feed must outlive a server-side failure. A server briefly running older code
- * rejected `credentials.subscribe` with an authorization error once, and the atom held that
- * failure after the socket came back, so approvals stayed invisible until a reload. Retrying the
- * subscription (the schedule resets on the next snapshot) keeps the feed alive across a reconnect
- * and across a failure that never drops the transport; while the stream is healthy no timer runs.
+ * A live approval feed must outlive a server-side failure, or approvals stay invisible until a
+ * reload. The schedule resets on the next snapshot; while the stream is healthy no timer runs.
  */
 const credentialRetrySchedule = Schedule.exponential("500 millis").pipe(
   Schedule.modifyDelay(({ duration }) =>

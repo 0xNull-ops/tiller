@@ -14,7 +14,7 @@ export function useWorkflowFirstStatus(
     environmentId ? workflowRunsSubscription({ environmentId, input: {} }) : null,
   );
   const refreshStatus = status.refresh;
-  // oxlint-disable-next-line t3code/react-effect-budget -- Refresh the thread setting after its live subscription publishes a change.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Refresh the thread setting after its live subscription publishes a change.
   useEffect(() => {
     if (changes.data !== null) refreshStatus();
   }, [changes.data, refreshStatus]);

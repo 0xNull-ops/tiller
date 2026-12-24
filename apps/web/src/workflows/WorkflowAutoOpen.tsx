@@ -10,7 +10,7 @@ export function WorkflowAutoOpen(props: { readonly threadRef: ScopedThreadRef })
   const snapshot = useWorkflowRuns(props.threadRef.environmentId, shell?.projectId ?? null);
   const mountedAt = useRef<number | null>(null);
   const opened = useRef(new Set<string>());
-  // oxlint-disable-next-line t3code/react-effect-budget -- Opening the right panel is an external store action triggered by observed workflow state.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Opening the right panel is an external store action triggered by observed workflow state.
   useEffect(() => {
     if (mountedAt.current === null) {
       mountedAt.current = Date.now();

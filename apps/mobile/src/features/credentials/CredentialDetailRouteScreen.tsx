@@ -202,7 +202,7 @@ function FieldsSection({ credential }: { readonly credential: Credential }) {
             value={
               field.kind === "text"
                 ? field.value === undefined || field.value === ""
-                  ? "—"
+                  ? "Not set"
                   : field.value
                 : secretLabel(field)
             }

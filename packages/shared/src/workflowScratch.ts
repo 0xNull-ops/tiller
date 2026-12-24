@@ -1,10 +1,6 @@
 /**
- * A workflow a thread's agent created while Workflow-first was on. Version 3 keeps the
- * marker on the definition, so a listing that carries one is scratch until the user keeps
- * it. Web and mobile derive their "From threads" grouping here so the two cannot drift.
- *
- * The view is structural because the marker is additive to version 3 and older definitions
- * simply lack it. Only its presence and the thread it names matter to a client.
+ * A listing that carries the marker is scratch until the user keeps it. The view is structural
+ * because older definitions lack the marker.
  */
 export interface WorkflowScratchView {
   readonly definition: object | null;

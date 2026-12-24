@@ -175,11 +175,11 @@ function createCanvasMotion() {
 
 export function useWorkflowCanvasMotion(scope: string | null) {
   const [motion] = useState(createCanvasMotion);
-  // oxlint-disable-next-line t3code/react-effect-budget -- Update the motion controller after the canvas commits so it can measure and animate mounted nodes.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Update the motion controller after the canvas commits so it can measure and animate mounted nodes.
   useLayoutEffect(() => {
     motion.update(scope);
   });
-  // oxlint-disable-next-line t3code/react-effect-budget -- Coordinate browser animation frames with canvas motion and clean them up on change.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Coordinate browser animation frames with canvas motion and clean them up on change.
   useEffect(() => () => motion.dispose(), [motion]);
   return motion.attach;
 }

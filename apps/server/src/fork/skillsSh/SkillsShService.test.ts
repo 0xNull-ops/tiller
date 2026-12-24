@@ -7,7 +7,10 @@ import * as Layer from "effect/Layer";
 import { FetchHttpClient } from "effect/http";
 import { make } from "./SkillsShService.ts";
 
-const dependencies = Layer.mergeAll(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer), FetchHttpClient.layer);
+const dependencies = Layer.mergeAll(
+  Layer.mergeAll(NodeServices.layer, NodeCrypto.layer),
+  FetchHttpClient.layer,
+);
 it.effect("rejects unsafe uninstall names before accessing the filesystem", () =>
   Effect.gen(function* () {
     const service = yield* make;

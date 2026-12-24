@@ -57,6 +57,7 @@ export const SidebarKineticMesh = memo(function SidebarKineticMesh() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [surface, setSurface] = useState<HTMLElement | null>(null);
 
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- The sidebar element is an ancestor in the DOM and can only be found after mount.
   useLayoutEffect(() => {
     const header = headerRef.current;
     if (!header) return;
@@ -67,6 +68,7 @@ export const SidebarKineticMesh = memo(function SidebarKineticMesh() {
     );
   }, []);
 
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Draws on a canvas, with timers and observers that must be cleaned up.
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");

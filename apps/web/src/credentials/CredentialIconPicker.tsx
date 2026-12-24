@@ -1,4 +1,4 @@
-import { ChevronDownIcon, SparklesIcon } from "lucide-react";
+import { ChevronDownIcon, ScanSearchIcon } from "lucide-react";
 import { credentialBrandRecord, searchCredentialBrands } from "@t3tools/shared/credentialBrand";
 import { useState } from "react";
 
@@ -64,7 +64,7 @@ export function CredentialIconPicker({
           <div className="flex max-h-72 flex-col overflow-y-auto">
             <button type="button" className={ROW_CLASS_NAME} onClick={() => select(null)}>
               <span className="grid size-6 shrink-0 place-items-center rounded-md bg-foreground/8 text-muted-foreground">
-                <SparklesIcon className="size-3.5" />
+                <ScanSearchIcon className="size-3.5" />
               </span>
               <span className="min-w-0 flex-1 truncate">
                 <span className="block text-sm">Automatic</span>

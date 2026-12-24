@@ -93,12 +93,12 @@ function WorkflowMcpPickerContent(
   const rowRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const searchRef = useRef<HTMLInputElement>(null);
 
-  // oxlint-disable-next-line t3code/react-effect-budget -- Synchronize the picker with loaded MCP inventory and its external selection state.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Synchronize the picker with loaded MCP inventory and its external selection state.
   useEffect(() => {
     if (open) searchRef.current?.focus();
   }, [open]);
   const mounted = useRef(false);
-  // oxlint-disable-next-line t3code/react-effect-budget -- Synchronize the picker with loaded MCP inventory and its external selection state.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Synchronize the picker with loaded MCP inventory and its external selection state.
   useEffect(() => {
     mounted.current = true;
     return () => {

@@ -255,7 +255,7 @@ export function WorkflowOutputStrip(props: {
 }) {
   const [visible, setVisible] = useState(false);
   const [element, setElement] = useState<HTMLDivElement | null>(null);
-  // oxlint-disable-next-line t3code/react-effect-budget -- Measure committed output elements and update the external canvas layout.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Measure committed output elements and update the external canvas layout.
   useEffect(() => {
     if (!element || visible) return;
     const observer = new IntersectionObserver(([entry]) => {

@@ -20,7 +20,7 @@ function EnvironmentCredentialNotifications({
   const toasts = useRef(new Map<string, string>());
   const seen = useRef(new Set<string>());
   const pending: CredentialLiveState["pending"] = live.data?.pending ?? [];
-  // oxlint-disable-next-line t3code/react-effect-budget -- Credential live updates and browser notifications are external effects tied to this component lifetime.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Credential live updates and browser notifications are external effects tied to this component lifetime.
   useEffect(() => {
     const ids = new Set(pending.map((request) => request.id));
     for (const [id, toast] of toasts.current) {
@@ -62,7 +62,7 @@ function EnvironmentCredentialNotifications({
       toasts.current.set(request.id, id);
     }
   }, [pending, environmentId, params.environmentId, params.threadId, navigate, runs.data]);
-  // oxlint-disable-next-line t3code/react-effect-budget -- Credential live updates and browser notifications are external effects tied to this component lifetime.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Credential live updates and browser notifications are external effects tied to this component lifetime.
   useEffect(() => {
     const current = toasts.current;
     return () => {

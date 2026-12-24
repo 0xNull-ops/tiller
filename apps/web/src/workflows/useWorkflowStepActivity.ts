@@ -59,11 +59,11 @@ function useThrottledActivityLabel({ label, enabled, scope }: ActivityInput): st
   const shown = useSyncExternalStore(throttle.subscribe, throttle.getSnapshot);
   // The timer is an external clock. React subscribes to its bounded updates rather than
   // adjusting state in an effect on every tool event.
-  // oxlint-disable-next-line t3code/react-effect-budget -- Apply live activity changes to the external timer store after the render commits.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Apply live activity changes to the external timer store after the render commits.
   useLayoutEffect(() => {
     throttle.update({ label, enabled, scope });
   }, [label, enabled, scope, throttle]);
-  // oxlint-disable-next-line t3code/react-effect-budget -- Subscribe to external run activity and update the step activity view.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Subscribe to external run activity and update the step activity view.
   useEffect(() => throttle.dispose, [throttle]);
   return enabled && label !== null && shown.scope === scope ? shown.label : null;
 }

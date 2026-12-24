@@ -580,19 +580,17 @@ export const findPosixLauncher = Effect.fn("cloud.pinned_runtime.find_posix_laun
           // fork(launch): Tiller installs `tiller`; upstream uses `t3`.
           ["t3", "tiller"].map((name) => path.resolve(cwd, directory, name)),
         ),
-      ...[
-        path.join(
-          environment["T3CODE_INSTALL_BIN_DIR"] ||
-            path.join(yield* HostProcess.HomeDirectory, ".local", "bin"),
-          "t3",
-        ),
-        // fork(launch)
-        path.join(
-          environment["T3CODE_INSTALL_BIN_DIR"] ||
-            path.join(yield* HostProcess.HomeDirectory, ".local", "bin"),
-          "tiller",
-        ),
-      ],
+      path.join(
+        environment["T3CODE_INSTALL_BIN_DIR"] ||
+          path.join(yield* HostProcess.HomeDirectory, ".local", "bin"),
+        "t3",
+      ),
+      // fork(launch)
+      path.join(
+        environment["T3CODE_INSTALL_BIN_DIR"] ||
+          path.join(yield* HostProcess.HomeDirectory, ".local", "bin"),
+        "tiller",
+      ),
       ...recorded.split(/\r?\n/),
     ].filter((candidate) => path.isAbsolute(candidate));
     for (const candidate of candidates) {

@@ -65,7 +65,7 @@ export function WorkflowAttachmentAddForm({
   >();
   const [saving, setSaving] = useState(false);
   const primaryRef = useRef<HTMLInputElement>(null);
-  // oxlint-disable-next-line t3code/react-effect-budget -- Synchronize form state with the loaded workflow attachment after query updates.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Synchronize form state with the loaded workflow attachment after query updates.
   useEffect(() => {
     if (kind) primaryRef.current?.focus();
   }, [kind]);
