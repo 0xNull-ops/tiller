@@ -1,6 +1,6 @@
 import { RegistryContext } from "@effect/atom-react";
 import { SettingsSection } from "../../features/settings/components/SettingsSection";
-import { type ComponentProps, useContext, useRef, useState } from "react";
+import { type ComponentProps, type ContextType, useContext, useRef, useState } from "react";
 import { View, TextInput, Switch } from "react-native";
 import type {
   EnvironmentId,
@@ -13,6 +13,33 @@ import { AppText as Text } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
 import { useThreadShells } from "../../state/entities";
 import type { ScheduledTaskDraft } from "../../features/settings/scheduledTaskDraft";
+
+type EditWorkflow = typeof import("../../workflows/workflowState").editWorkflow;
+
+/** Returns what went wrong, or null. Outside the hook because React Compiler skips try/finally and import(). */
+async function scheduleCopiedWorkflow(
+  registry: ContextType<typeof RegistryContext>,
+  environmentId: EnvironmentId,
+  input: Parameters<EditWorkflow["run"]>[1]["input"],
+): Promise<string | null> {
+  try {
+    // Loaded here so the schedule form does not pull the connection runtime into clients that never use it.
+    const { editWorkflow } = await import("../../workflows/workflowState");
+    if (!registry.get(editWorkflow.permissionAtom(environmentId))) {
+      return "Choose a driver chat and valid schedule.";
+    }
+    const result = await runAtomCommand(
+      registry,
+      editWorkflow,
+      { environmentId, input },
+      { label: "Schedule copied workflow", reportFailure: false },
+    );
+    return result._tag === "Success" ? null : String(squashAtomCommandFailure(result));
+  } catch (cause) {
+    return String(cause);
+  }
+}
+
 export function useWorkflowTemplateSchedule(props: {
   readonly environmentId: EnvironmentId;
   readonly draft: ScheduledTaskDraft;
@@ -37,38 +64,19 @@ export function useWorkflowTemplateSchedule(props: {
     pending.current = true;
     props.setSaving(true);
     setError(null);
-    try {
-      // Loaded here so the schedule form does not pull the connection runtime into clients that never use it.
-      const { editWorkflow } = await import("../../workflows/workflowState");
-      if (!registry.get(editWorkflow.permissionAtom(props.environmentId))) {
-        setError("Choose a driver chat and valid schedule.");
-        return;
-      }
-      const result = await runAtomCommand(
-        registry,
-        editWorkflow,
-        {
-          environmentId: props.environmentId,
-          input: {
-            _tag: "scheduleAdd",
-            projectId: template.projectId,
-            workflow: template.workflow,
-            driverThreadId: template.driverThreadId,
-            inputs: template.inputs,
-            schedule,
-            knobs: template.knobs,
-          },
-        },
-        { label: "Schedule copied workflow", reportFailure: false },
-      );
-      if (result._tag === "Success") props.onSaved();
-      else setError(String(squashAtomCommandFailure(result)));
-    } catch (cause) {
-      setError(String(cause));
-    } finally {
-      pending.current = false;
-      props.setSaving(false);
-    }
+    const failure = await scheduleCopiedWorkflow(registry, props.environmentId, {
+      _tag: "scheduleAdd",
+      projectId: template.projectId,
+      workflow: template.workflow,
+      driverThreadId: template.driverThreadId,
+      inputs: template.inputs,
+      schedule,
+      knobs: template.knobs,
+    });
+    if (failure === null) props.onSaved();
+    else setError(failure);
+    pending.current = false;
+    props.setSaving(false);
   };
   return {
     save,
