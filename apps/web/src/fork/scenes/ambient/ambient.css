@@ -20,7 +20,7 @@ html[data-tiller-scene] [data-workspace-area="conversation"] {
   position: relative;
   isolation: isolate;
 }
-[data-workspace-area="conversation"] > :not([data-scene-ambient]) {
+html[data-tiller-scene] [data-workspace-area="conversation"] > :not([data-scene-ambient]) {
   position: relative;
   z-index: 1;
 }

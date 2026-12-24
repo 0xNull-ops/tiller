@@ -338,8 +338,9 @@ jobs:
   # The web suite is the largest outside the server. In the shared Test job it
   # started last and ran alone for about 40s after everything else finished.
   # Browser tests are bound by the Vite server transforming modules for each
-  # file, not by Chromium, so a second runner (and Vite server) halves the job
-  # that gated every run.
+  # file, not by Chromium, so more runners (and Vite servers) shorten the job
+  # that gated every run. fork(launch): on standard GitHub runners two shards
+  # passed ten minutes each, so Tiller uses four.
   test_web:
     permissions:
       contents: read
@@ -348,11 +349,11 @@ jobs:
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.test_web != 'false' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
