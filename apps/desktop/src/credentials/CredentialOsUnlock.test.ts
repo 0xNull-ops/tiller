@@ -80,7 +80,10 @@ const layer = (input: {
     runningUnderArm64Translation: false,
   }).pipe(
     Layer.provide(
-      Layer.mergeAll(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer), DesktopConfig.layerTest({ T3CODE_HOME: input.baseDir })),
+      Layer.mergeAll(
+        Layer.mergeAll(NodeServices.layer, NodeCrypto.layer),
+        DesktopConfig.layerTest({ T3CODE_HOME: input.baseDir }),
+      ),
     ),
   );
 

@@ -39,7 +39,7 @@ export function WorkflowSaveDialog(props: {
   const [titles, setTitles] = useState<Readonly<Record<string, string>>>({});
   const initialized = useRef<string | null>(null);
 
-  // oxlint-disable-next-line t3code/react-effect-budget -- Initialize dialog fields from the loaded draft only after it is available.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Initialize dialog fields from the loaded draft only after it is available.
   useEffect(() => {
     if (!props.open || !draft || initialized.current === props.threadId) return;
     initialized.current = props.threadId;

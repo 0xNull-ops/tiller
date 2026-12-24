@@ -27,7 +27,7 @@ export function WorkflowSkillEditor(props: {
   const [savedText, setSavedText] = useState("");
   const [dirty, setDirty] = useState(false);
   const loadedSkill = useRef<typeof skill>(null);
-  // oxlint-disable-next-line t3code/react-effect-budget -- Load server skill content without replacing a dirty local draft.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Load server skill content without replacing a dirty local draft.
   useEffect(() => {
     if (skill && !dirty && skill !== loadedSkill.current) {
       setText(skill.text);
@@ -56,7 +56,7 @@ export function WorkflowSkillEditor(props: {
       await query.refresh();
     }
   };
-  // oxlint-disable-next-line t3code/react-effect-budget -- Load server skill content without replacing a dirty local draft.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Load server skill content without replacing a dirty local draft.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {

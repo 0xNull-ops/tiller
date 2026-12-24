@@ -132,6 +132,8 @@ vi.mock("../state/projects", async () => {
     },
   };
 });
+// fork(scenes): the studio check reads the project list, which would connect a client.
+vi.mock("../fork/scenes/studio/studioProject", () => ({ isStudioThread: () => false }));
 vi.mock("../editorPreferences", () => ({ useOpenInPreferredEditor: () => () => {} }));
 vi.mock("./preview/openTerminalLinkInPreview", () => ({ openTerminalLinkInPreview: () => {} }));
 vi.mock("~/localApi", () => ({ readLocalApi: () => null }));

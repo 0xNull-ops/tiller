@@ -319,7 +319,7 @@ export function CredentialsManager({
   const loadOpenHistory = useEffectEvent((_revision: number) =>
     view.kind === "detail" ? { id: view.id, read: actions.loadHistory(view.id) } : null,
   );
-  // oxlint-disable-next-line t3code/react-effect-budget -- Keep the credential panel synchronized with external vault state after React commits.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Keep the credential panel synchronized with external vault state after React commits.
   useEffect(() => {
     const task = loadOpenHistory(historyRevision);
     if (!task) return;

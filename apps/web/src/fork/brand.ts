@@ -10,6 +10,8 @@ export const FORK_WEB_ICON_PATHS = {
   favicon16Png: "apps/web/src/fork/assets/tiller-16.png",
   favicon32Png: "apps/web/src/fork/assets/tiller-32.png",
   appleTouchIconPng: "apps/web/src/fork/assets/tiller-touch.png",
+  icon192Png: "apps/web/src/fork/assets/tiller-192.png",
+  icon512Png: "apps/web/src/fork/assets/tiller-512.png",
 } as const;
 
 export function tillerWebIconOverrides(targetDirectory: string) {
@@ -29,6 +31,14 @@ export function tillerWebIconOverrides(targetDirectory: string) {
     {
       sourceRelativePath: FORK_WEB_ICON_PATHS.appleTouchIconPng,
       targetRelativePath: `${targetDirectory}/apple-touch-icon.png`,
+    },
+    {
+      sourceRelativePath: FORK_WEB_ICON_PATHS.icon192Png,
+      targetRelativePath: `${targetDirectory}/icon-192x192.png`,
+    },
+    {
+      sourceRelativePath: FORK_WEB_ICON_PATHS.icon512Png,
+      targetRelativePath: `${targetDirectory}/icon-512x512.png`,
     },
   ];
 }

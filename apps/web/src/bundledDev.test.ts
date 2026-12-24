@@ -45,7 +45,13 @@ export const startup = Promise.resolve().then(() => globalThis.onStarted(Shared(
       publicDir: NodeURL.fileURLToPath(new URL("../public", import.meta.url)),
       logLevel: "silent",
       resolve: {
-        alias: { react: NodePath.dirname(NodeURL.fileURLToPath(import.meta.resolve("react"))) },
+        alias: {
+          react: NodePath.dirname(NodeURL.fileURLToPath(import.meta.resolve("react"))),
+          // fork(launch): bootError.ts links to the fork's own bug form.
+          "@t3tools/shared/fork/feedback": NodeURL.fileURLToPath(
+            import.meta.resolve("@t3tools/shared/fork/feedback"),
+          ),
+        },
       },
       experimental: { bundledDev: true },
       plugins: [

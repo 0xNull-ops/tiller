@@ -1,6 +1,7 @@
 // fork(launch)
 // @effect-diagnostics nodeBuiltinImport:off - Tests use Node's glob matcher to verify electron-builder exclusions.
 import * as NodeCrypto from "node:crypto";
+import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -1471,34 +1472,37 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     ),
   );
 
-  it.effect("packages the macOS preview's PR bundle as untrusted", () =>
-    Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const workflow = yield* fs.readFileString(
-        yield* path.fromFileUrl(
-          new URL("../.github/workflows/desktop-macos-preview-publish.yml", import.meta.url),
-        ),
-      );
-      const { jobs } = yield* Schema.decodeEffect(
-        fromYaml(
-          Schema.Struct({
-            jobs: Schema.Record(
-              Schema.String,
-              Schema.Struct({
-                uses: Schema.optional(Schema.String),
-                with: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
-              }),
-            ),
-          }),
-        ),
-      )(workflow);
-      const packaging = Object.values(jobs).filter(
-        (job) => job.uses === "./.github/workflows/release-desktop.yml",
-      );
-      assert.isNotEmpty(packaging);
-      for (const job of packaging) assert.strictEqual(job.with?.untrusted_bundle, true);
-    }),
+  const previewWorkflow = new URL(
+    "../.github/workflows/desktop-macos-preview-publish.yml",
+    import.meta.url,
+  );
+  // fork(launch): Tiller has no preview workflow. The check returns if one is added.
+  it.effect.skipIf(!NodeFS.existsSync(previewWorkflow))(
+    "packages the macOS preview's PR bundle as untrusted",
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const workflow = yield* fs.readFileString(yield* path.fromFileUrl(previewWorkflow));
+        const { jobs } = yield* Schema.decodeEffect(
+          fromYaml(
+            Schema.Struct({
+              jobs: Schema.Record(
+                Schema.String,
+                Schema.Struct({
+                  uses: Schema.optional(Schema.String),
+                  with: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
+                }),
+              ),
+            }),
+          ),
+        )(workflow);
+        const packaging = Object.values(jobs).filter(
+          (job) => job.uses === "./.github/workflows/release-desktop.yml",
+        );
+        assert.isNotEmpty(packaging);
+        for (const job of packaging) assert.strictEqual(job.with?.untrusted_bundle, true);
+      }),
   );
 
   it.effect("rejects a macOS stage without a packaged app", () =>

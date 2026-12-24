@@ -49,7 +49,7 @@ export function WorkflowStandalonePage(props: {
     void navigate({ to: resolveBackPath() as never });
   };
 
-  // oxlint-disable-next-line t3code/react-effect-budget -- Apply route selection to the external workflow canvas state after mount.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Apply route selection to the external workflow canvas state after mount.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.key !== "Escape") return;

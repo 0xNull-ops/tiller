@@ -1,14 +1,7 @@
 // @effect-diagnostics nodeBuiltinImport:off globalConsole:off
 /**
- * Regenerates `packages/shared/src/credentialBrandIndex.ts` from the installed
- * `simple-icons` package.
- *
- *   vp run --filter @t3tools/web credentials:brand-index
- *
- * The committed index holds only what matching and the picker need (slug, title,
- * hex, aliases). The icon path data stays in the package so Vite can emit one
- * lazy chunk per brand; a runtime import of the package would pull ~3.4 MB into
- * whichever chunk matched.
+ * Run with `vp run --filter @t3tools/web credentials:brand-index`. Keep icon paths out of the
+ * index: importing simple-icons at runtime would pull ~3.4 MB into whichever chunk matched.
  */
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";

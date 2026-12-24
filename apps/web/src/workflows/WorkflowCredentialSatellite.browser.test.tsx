@@ -6,7 +6,7 @@ import {
   type WorkflowReadinessEntry,
   type WorkflowReadinessSnapshot,
 } from "@t3tools/contracts";
-import { EMPTY_CREDENTIAL_LIVE_STATE } from "@t3tools/client-runtime/state/runtime";
+import { EMPTY_CREDENTIAL_LIVE_STATE } from "@t3tools/client-runtime/credentials/liveState";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 import { render } from "../../test/render";

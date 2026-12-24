@@ -1,7 +1,7 @@
 import {
   stepCredentialActivity,
   EMPTY_CREDENTIAL_LIVE_STATE,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client-runtime/credentials/liveState";
 import type {
   CredentialLiveState,
   CredentialHistoryEvent,

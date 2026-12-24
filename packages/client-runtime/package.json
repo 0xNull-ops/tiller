@@ -295,6 +295,10 @@
       "types": "./src/state/review.ts",
       "default": "./src/state/review.ts"
     },
+    "./credentials/liveState": {
+      "types": "./src/credentials/credentialLiveState.ts",
+      "default": "./src/credentials/credentialLiveState.ts"
+    },
     "./state/runtime": {
       "types": "./src/state/runtime.ts",
       "default": "./src/state/runtime.ts"
@@ -614,5 +618,5 @@
     "@types/three": "0.180.0",
     "vite-plus": "catalog:"
   },
-  "//": "fork(workflows): shared loop membership."
+  "//": "fork(workflows): shared loop membership. fork(credentials): credentials/liveState has its own entry point, because re-exporting it from state/runtime made a circular import that hung tests mocking state/runtime."
 }

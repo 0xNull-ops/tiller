@@ -1,5 +1,5 @@
 import type { CredentialApprovalScope, CredentialPendingRequest } from "@t3tools/contracts";
-import { credentialCallerLabel } from "@t3tools/client-runtime/state/runtime";
+import { credentialCallerLabel } from "@t3tools/client-runtime/credentials/liveState";
 import { credentialTemplate } from "@t3tools/shared/credentialTemplates";
 import { Button } from "../components/ui/button";
 import { CredentialBrandIcon } from "./CredentialBrandIcon";

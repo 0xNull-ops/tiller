@@ -9,7 +9,7 @@ import { applyWorkflowCanvasColors } from "./workflowCanvasColors";
 export function WorkflowCanvasColorSync() {
   const colors = useClientSettings((settings) => settings.workflowCanvasColors);
 
-  // oxlint-disable-next-line t3code/react-effect-budget -- Write user-selected canvas colors to document CSS variables after commit.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Write user-selected canvas colors to document CSS variables after commit.
   useEffect(() => {
     applyWorkflowCanvasColors(document.documentElement.style, colors);
   }, [colors]);

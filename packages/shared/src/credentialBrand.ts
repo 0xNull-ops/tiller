@@ -1,13 +1,6 @@
 /**
- * Brand detection for credentials, shared so web and mobile agree on which logo a
- * credential shows. Everything here is dependency-free: the brand list is a
- * generated string of slug/title/hex/aliases (see
- * `apps/web/scripts/generate-credential-brand-index.ts`), never simple-icons'
- * icon paths, so importing this module cannot pull the icon set into a bundle.
- *
- * Brands that simple-icons dropped at the owner's request (AWS, OpenAI, Slack,
- * Twilio, Heroku) match nothing here on purpose: there is no licence-clear mark
- * to bundle for them, so they fall through to the monogram.
+ * Never import simple-icons here: it would pull the whole icon set into the bundle. AWS, OpenAI,
+ * Slack, Twilio and Heroku match nothing on purpose, as they have no licence-clear mark.
  */
 import { CREDENTIAL_BRAND_ROWS } from "./credentialBrandIndex.ts";
 

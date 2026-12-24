@@ -1,5 +1,5 @@
 import { readCredentialHistoryWindow } from "./credentialHistoryWindow";
-import { createCredentialLiveAtoms } from "@t3tools/client-runtime/state/runtime";
+import { createCredentialLiveAtoms } from "@t3tools/client-runtime/credentials/liveState";
 import {
   AuthCredentialsManageScope,
   EnvironmentAuthorizationError,

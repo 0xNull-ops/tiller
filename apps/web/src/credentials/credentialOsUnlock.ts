@@ -70,7 +70,7 @@ export interface CredentialOsUnlockView {
 export function useCredentialOsUnlockStatus(environmentId: EnvironmentId): CredentialOsUnlockView {
   const supported = hasCredentialOsUnlockBridge();
   const [status, setStatus] = useState<DesktopCredentialOsUnlockStatus | null>(null);
-  // oxlint-disable-next-line t3code/react-effect-budget -- Request the native OS unlock bridge after the credential prompt mounts.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Request the native OS unlock bridge after the credential prompt mounts.
   useEffect(() => {
     if (!supported) return;
     let cancelled = false;

@@ -38,7 +38,10 @@ const withCatalog = <A, E>(
   }).pipe(Effect.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)));
 
 const catalogLayer = (home: string) =>
-  Layer.provideMerge(SkillCatalog.layerWithHome(home), Layer.mergeAll(NodeServices.layer, NodeCrypto.layer));
+  Layer.provideMerge(
+    SkillCatalog.layerWithHome(home),
+    Layer.mergeAll(NodeServices.layer, NodeCrypto.layer),
+  );
 
 describe("SkillCatalog", () => {
   it("parses requires forms and quoted values", () => {
